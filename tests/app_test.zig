@@ -13,8 +13,8 @@ test "Janus creates and closes a real pane without a display or engine" {
     try std.testing.expectEqual(@as(usize, 0), app.focused);
     try std.testing.expect(app.focusGrid() != null);
 
-    const deadline = @import("term").pty.nowNs() + 3 * std.time.ns_per_s;
-    while (@import("term").pty.nowNs() < deadline) {
+    const deadline = @import("phantom-term").pty.nowNs() + 3 * std.time.ns_per_s;
+    while (@import("phantom-term").pty.nowNs() < deadline) {
         app.drainPanes();
         if (app.bytes_in > 0) break;
         var delay = std.os.linux.timespec{ .sec = 0, .nsec = 10 * std.time.ns_per_ms };
