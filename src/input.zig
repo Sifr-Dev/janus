@@ -16,7 +16,7 @@
 //! Plain Esc, arrows, Home/End, Backspace, printable and Alt+key always reach
 //! the child; the wheel owns scrollback.
 const std = @import("std");
-const term = @import("term");
+const term = @import("phantom-term");
 const app_mod = @import("app.zig");
 const select = @import("select.zig");
 

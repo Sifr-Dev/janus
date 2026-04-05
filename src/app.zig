@@ -2,7 +2,7 @@
 //! input translation — those live in `frame.zig` and `input.zig` and reach
 //! the state through this type.
 const std = @import("std");
-const term = @import("term");
+const term = @import("phantom-term");
 const pane_mod = @import("pane.zig");
 const input_mod = @import("input.zig");
 const frame_mod = @import("frame.zig");

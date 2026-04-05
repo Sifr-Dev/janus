@@ -2,7 +2,7 @@
 //! system clipboard, and emit the highlight quads the frame renderer
 //! paints under the glyphs.
 const std = @import("std");
-const term = @import("term");
+const term = @import("phantom-term");
 const app_mod = @import("app.zig");
 
 const runtime = term.runtime;

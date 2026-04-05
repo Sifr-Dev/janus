@@ -2,7 +2,7 @@
 //! child repaints atomically), paint the background, tab bar, selection
 //! highlight and the focused grid's glyphs, and account the frame.
 const std = @import("std");
-const term = @import("term");
+const term = @import("phantom-term");
 const app_mod = @import("app.zig");
 const bench = @import("bench.zig");
 const select = @import("select.zig");

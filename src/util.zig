@@ -1,6 +1,6 @@
 //! Platform helpers for the Janus application — no terminal or UI logic.
 const std = @import("std");
-const runtime = @import("term").runtime;
+const runtime = @import("phantom-term").runtime;
 
 /// Resident-set size (KB) by reading /proc/self/status.
 pub fn rssKb() u64 {
