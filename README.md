@@ -9,8 +9,10 @@ A GPU-native terminal built on Phantom, with PTY-backed panes that live in the a
   <img alt="License: MIT" src="https://img.shields.io/badge/LICENSE-MIT-2ea043">
 </p>
 
-> Framework dependency: Phantom (repository `Sifr-Dev/Phantom`), pinned at
-> `fca41d8`. The app name and repository slug are unchanged.
+> **Framework dependency:** Phantom (`Sifr-Dev/Phantom`), consumed as a
+> build-time package pinned in `build.zig.zon` at commit `cfc3684`
+> (Phantom 0.2.0). The framework modules are compiled into the binary; nothing
+> installs, links or spawns Phantom at runtime. The app name and repository slug are unchanged.
 
 ## What it is
 
@@ -45,22 +47,53 @@ opens panes directly and does not require Nebula at runtime.
 ## Quick start
 
 ```sh
-# A Phantom checkout must be reachable; the default is ../Cipher.
-git clone https://github.com/Sifr-Dev/Phantom.git Cipher
 git clone https://github.com/Sifr-Dev/janus.git janus
 cd janus
-zig build -Dcipher-root=../Cipher
-zig build dist -Dcipher-root=../Cipher -Doptimize=ReleaseSafe
+zig build                       # fetches Phantom from the pin in build.zig.zon
+zig build dist -Doptimize=ReleaseSafe
 ./zig-out/bin/janus [--shell /path/to/shell]
 ```
 
 Requirements: Zig 0.17.1, a Wayland compositor, and a Vulkan ICD or the software
-path. The tests need no display, compositor or GPU.
+path. The tests need no display, compositor or GPU. No Phantom checkout or
+installation is needed: `zig build` fetches the pinned package.
+
+## Phantom dependency
+
+Phantom is a build-time Zig package, not a sibling checkout and not a runtime.
+`build.zig.zon` pins the released tarball:
+
+```zig
+.phantom = .{
+    .url = "https://github.com/Sifr-Dev/Phantom/archive/cfc3684d99c967220ff4cf9d0cdb9874833bc878.tar.gz",
+    .hash = "phantom-0.2.0-MNCQvL0SEQC4TRxD0xep3cPDqch8lXQxxq7cygW6dH9G",
+},
+```
+
+and `build.zig` consumes it through the package graph:
+
+```zig
+const phantom = b.dependency("phantom", .{ .target = target, .optimize = optimize });
+const term = phantom.module("phantom-term"); // also: "phantom", "phantom-audio"
+```
+
+Janus imports `phantom-term`, which re-exports the core runtime, input and UI
+modules. The modules are compiled into `janus`; `ldd` shows only libc, libm and
+the ELF loader (`zig build standalone` enforces this).
+
+For local development against an unpacked Phantom checkout, override the
+dependency temporarily — do not commit it:
+
+```sh
+zig fetch --save=phantom ../Phantom
+zig build && zig build test
+git checkout build.zig.zon      # restore the pinned release dependency
+```
 
 Bounded smoke run on an existing Wayland session:
 
 ```sh
-CIPHER_MAX_FRAMES=60 CIPHER_FORCE_SOFTWARE=1 ./zig-out/bin/janus
+PHANTOM_MAX_FRAMES=60 PHANTOM_FORCE_SOFTWARE=1 ./zig-out/bin/janus
 ```
 
 ## Verification
@@ -68,9 +101,10 @@ CIPHER_MAX_FRAMES=60 CIPHER_FORCE_SOFTWARE=1 ./zig-out/bin/janus
 Run on this host (Ryzen 7 7435HS, RTX 4060 Laptop, Wayland, Zig 0.17.1):
 
 ```sh
-zig build -Dcipher-root=../../repositories/Cipher
-zig build test -Dcipher-root=../../repositories/Cipher --summary all
-zig build -Dcipher-root=../../repositories/Cipher -Doptimize=ReleaseSafe
+zig build
+zig build test --summary all
+zig build -Doptimize=ReleaseSafe
+zig build standalone            # ldd/NEEDED proof: system libraries only
 ```
 
 Observed: build and release build exit 0; `zig build test` exits 0 with
