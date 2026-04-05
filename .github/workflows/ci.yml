@@ -14,13 +14,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Checkout Phantom
-        uses: actions/checkout@v4
-        with:
-          repository: Sifr-Dev/Phantom
-          path: Cipher
-          ref: fca41d818bc495b22df4149f6a4c1a39b2a1a3c9
-
       - name: Install Zig 0.17.1
         run: |
           curl --fail --location --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 120 https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz -o /tmp/zig.tar.xz || \
@@ -29,11 +22,17 @@ jobs:
           tar -xJf /tmp/zig.tar.xz -C /tmp
           echo "/tmp/zig-x86_64-linux-0.17.1" >> "$GITHUB_PATH"
 
+      # Phantom is a build-time package dependency pinned in build.zig.zon;
+      # `zig build` fetches and compiles it. There is no Phantom checkout step
+      # and no Phantom runtime.
       - name: Build Janus
-        run: zig build -Dcipher-root=Cipher
+        run: zig build
 
       - name: Run application tests
-        run: zig build test -Dcipher-root=Cipher --summary all
+        run: zig build test --summary all
 
       - name: Build release artifact
-        run: zig build -Dcipher-root=Cipher -Doptimize=ReleaseSafe
+        run: zig build -Doptimize=ReleaseSafe
+
+      - name: Prove the binary is standalone (libc/system libraries only)
+        run: zig build standalone

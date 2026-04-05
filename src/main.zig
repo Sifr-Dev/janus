@@ -1,4 +1,4 @@
-//! Janus — the Cipher framework's GPU-native terminal. Not an xterm fork;
+//! Janus — the Phantom framework's GPU-native terminal. Not an xterm fork;
 //! not a client to someone else's multiplexer daemon. Panes live in-process:
 //! each pane spawns a PTY, owns a live VT parser and a cell grid, and is
 //! rendered per vsync as GPU quads through the framework's extra_quads hook.
@@ -13,7 +13,7 @@
 //!   Ctrl+Shift+V paste (also the `.paste` event) · Ctrl+Shift+End jump to live
 //!   wheel scrollback · drag-select clipboard · paste/file-drop.
 const std = @import("std");
-const term = @import("term");
+const term = @import("phantom-term");
 
 const runtime = term.runtime;
 const gpu_text = term.gpu_text;
@@ -25,7 +25,7 @@ const App = app_mod.App;
 
 fn printHelp() void {
     const msg =
-        \\janus — native terminal built with Cipher
+        \\janus — native terminal built with Phantom
         \\  janus [--shell /path/to/shell]
         \\
         \\Options:
@@ -34,7 +34,7 @@ fn printHelp() void {
         \\  --version      show the application version
         \\
         \\A Wayland compositor and a supported GPU or software renderer are
-        \\required to run the terminal. No separate Cipher runtime is needed.
+        \\required to run the terminal. No separate Phantom runtime is needed.
         \\
         \\Shortcuts (Esc itself always goes to the shell):
         \\  Ctrl+Shift+Q       quit Janus

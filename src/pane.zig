@@ -3,7 +3,7 @@
 //! second daemon. Pane lifecycle is owned by `app.App`; this module owns what
 //! a pane *is* and how it talks to its child.
 const std = @import("std");
-const term = @import("term");
+const term = @import("phantom-term");
 
 const grid_mod = term.grid;
 const pty_mod = term.pty;

@@ -6,9 +6,9 @@
 //!   2. A real-PTY integration harness: a child (`od -An -tx1 -w1` after
 //!      `stty raw -echo`) prints the exact bytes it received, and the test
 //!      drives the same `handleKey` path the running terminal uses. These
-//!      tests need no Wayland compositor, GPU, or Cipher runtime.
+//!      tests need no Wayland compositor, GPU, or Phantom runtime.
 const std = @import("std");
-const term = @import("term");
+const term = @import("phantom-term");
 const app_mod = @import("janus-app");
 
 const App = app_mod.App;
