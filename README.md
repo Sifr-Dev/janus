@@ -1,5 +1,9 @@
 # Janus
 
+<img src="assets/negative-mark.svg" alt="Negative" width="64" height="64">
+
+**English** | [العربية](README.ar.md)
+
 A GPU-native terminal built on Phantom, with PTY-backed panes that live in the application process.
 
 <p>
