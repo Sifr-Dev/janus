@@ -20,7 +20,7 @@
 > الإطار في الملف التنفيذي؛ لا شيء يثبّت Phantom أو يربطه أو يشغّله وقت التشغيل.
 > اسم التطبيق ومعرّف المستودع لم يتغيّرا.
 
-## ما هو
+## ما هو Janus
 
 Janus طرفية أصلية لـ Linux. كل لوحة تُشغّل PTY حقيقيًا وتملك محلّل VT وشبكة
 خلايا خاصة بها؛ لا توجد خدمة طرفية خلفية (daemon) ولا عملية محرّك مُضاعِف
@@ -32,22 +32,22 @@ Janus ليس Nebula. Nebula هو منتج المُضاعِف/المحرّك ال
 
 ## القدرات الحالية
 
-- **لوحات PTY داخل العملية** — `src/pane.zig` (تشغيل، قراءة، كتابة، تغيير
+- **لوحات PTY داخل العملية**: `src/pane.zig` (تشغيل، قراءة، كتابة، تغيير
   الحجم، إغلاق)، مغطّاة بـ `zig build test` (`JANUS_PANE_SPAWN`،
   `JANUS_PANE_CLOSED` في `tests/app_test.zig`).
-- **إنشاء اللوحات وتدوير التركيز وإغلاقها** — `src/app.zig`؛
+- **إنشاء اللوحات وتدوير التركيز وإغلاقها**: `src/app.zig`؛
   `tests/app_test.zig` يؤكّد ترتيب التركيز والإغلاق.
-- **أمانة تامة في تمرير المفاتيح إلى PTY** — `tests/input_test.zig` (17
+- **أمانة تامة في تمرير المفاتيح إلى PTY**: `tests/input_test.zig` (17
   اختبارًا) يفحص البايتات التي يستقبلها الابن، بما في ذلك اختبارات PTY حقيقية.
   أي مفتاح يُبتلع يُفشل البناء.
-- **سجل تمرير (scrollback) وتحديد بالسحب ونسخ إلى الحافظة** — `src/select.zig`،
+- **سجل تمرير (scrollback) وتحديد بالسحب ونسخ إلى الحافظة**: `src/select.zig`،
   `src/input.zig`؛ النسخ عند الإفلات بعد السحب، ومساري `Ctrl+Shift+C` /
   `Ctrl+Shift+V`.
-- **رسم عبر GPU مع مسار برمجي احتياطي** — `src/frame.zig`؛ تشغيل محدود يطبع
+- **رسم عبر GPU مع مسار برمجي احتياطي**: `src/frame.zig`؛ تشغيل محدود يطبع
   `render path = software-shm` أو `vulkan-gpu-ui` و`WAYLAND_PROTOCOL_OK frames=60`.
-- **ملف تنفيذي مستقل** — `zig build dist` يثبّت `zig-out/bin/janus`؛ ويُظهر `ldd`
+- **ملف تنفيذي مستقل**: `zig build dist` يثبّت `zig-out/bin/janus`؛ ويُظهر `ldd`
   محمّل C وlibc فقط، مع تحميل Wayland عبر `dlopen()` وقت التشغيل.
-- **خط مضمَّن** — الخط الافتراضي ورخصته OFL مُدمجان في الملف التنفيذي؛ لا حاجة
+- **خط مضمَّن**: الخط الافتراضي ورخصته OFL مُدمجان في الملف التنفيذي؛ لا حاجة
   إلى خط من النظام.
 
 ## البدء السريع
@@ -55,7 +55,7 @@ Janus ليس Nebula. Nebula هو منتج المُضاعِف/المحرّك ال
 ```sh
 git clone https://github.com/Sifr-Dev/janus.git janus
 cd janus
-zig build                       # fetches Phantom from the pin in build.zig.zon
+zig build                       # يجلب Phantom من الالتزام المثبَّت في build.zig.zon
 zig build dist -Doptimize=ReleaseSafe
 ./zig-out/bin/janus [--shell /path/to/shell]
 ```
@@ -84,20 +84,20 @@ Phantom حزمة Zig لوقت البناء، لا نسخة شقيقة ولا و�
 
 ```zig
 const phantom = b.dependency("phantom", .{ .target = target, .optimize = optimize });
-const term = phantom.module("phantom-term"); // also: "phantom", "phantom-audio"
+const term = phantom.module("phantom-term"); // وكذلك: "phantom", "phantom-audio"
 ```
 
 يستورد Janus وحدة `phantom-term`، التي تعيد تصدير وحدات وقت التشغيل والإدخال
 وواجهة المستخدم الأساسية. تُدمج الوحدات في `janus`؛ ويُظهر `ldd` libc وlibm
 ومحمّل ELF فقط (`zig build standalone` يفرض ذلك).
 
-للتطوير المحلي مقابل نسخة Phantom غير المُحزَّمة، تجاوز الاعتمادية مؤقتًا — ولا
-تُثبّته في المستودع:
+للتطوير المحلي مقابل نسخة Phantom غير المُحزَّمة، تجاوز الاعتمادية مؤقتًا، ولا
+تُثبّتها في المستودع:
 
 ```sh
 zig fetch --save=phantom ../Phantom
 zig build && zig build test
-git checkout build.zig.zon      # restore the pinned release dependency
+git checkout build.zig.zon      # استعادة الاعتمادية المثبَّتة
 ```
 
 تشغيل دخاني محدود على جلسة Wayland قائمة:
@@ -108,17 +108,17 @@ PHANTOM_MAX_FRAMES=60 PHANTOM_FORCE_SOFTWARE=1 ./zig-out/bin/janus
 
 ## التحقق
 
-شُغِّل على هذا الجهاز (Ryzen 7 7435HS، RTX 4060 Laptop، Wayland، Zig 0.17.1):
+شُغِّل على العتاد التالي (Ryzen 7 7435HS، RTX 4060 Laptop، Wayland، Zig 0.17.1):
 
 ```sh
 zig build
 zig build test --summary all
 zig build -Doptimize=ReleaseSafe
-zig build standalone            # ldd/NEEDED proof: system libraries only
+zig build standalone            # إثبات ldd/NEEDED: مكتبات النظام فقط
 ```
 
-المرصود: البناء وبناء الإصدار يخرجان بالرمز 0؛ و`zig build test` يخرج بالرمز 0
-مع **19 اختبارًا ناجحًا** — `tests/app_test.zig` 2 و`tests/input_test.zig` 17.
+النتيجة: البناء وبناء الإصدار يخرجان بالرمز 0، و`zig build test` يخرج بالرمز 0
+مع **19 اختبارًا ناجحًا**: اختباران في `tests/app_test.zig` و17 في `tests/input_test.zig`.
 والتشغيل المحدود أعلاه يخرج بالرمز 0 بعد 60 إطارًا على المسار البرمجي، ويُشغّل
 صدفة حقيقية ويبلّغ `rss_kb=27456`.
 
@@ -155,7 +155,7 @@ kitty). إجراءات Janus مقيَّدة بالمُعدِّلات:
 
 - لا توجد مجموعة اختبارات انحدار آلية للرسم وسير العمل التفاعلي؛ تغطّي
   الاختبارات حالة اللوحات وبايتات المفاتيح، لا البكسلات ولا جلسة واجهة مُدارة.
-- قيست مقاييس الخط وعرض الطرفية على مدير تركيبات وشاشة واحدين.
+- قيست مقاييس الخط وعرض الطرفية على مدير تركيبات واحد وشاشة واحدة.
 - لا توجد حزم توزيع بعد؛ يُبنى الملف التنفيذي من المصدر.
 - سلوك قارئ الشاشة وإمكانية الوصول غير مُنفَّذ وغير مُدَّعى.
 - لا صيغة ملف إعدادات؛ رايات واختصارات ثابتة فقط.
@@ -169,7 +169,7 @@ kitty). إجراءات Janus مقيَّدة بالمُعدِّلات:
 
 ## الترخيص
 
-MIT — راجع `LICENSE`.
+MIT، راجع `LICENSE`.
 
 [النسخة الإنجليزية](README.md)
 
