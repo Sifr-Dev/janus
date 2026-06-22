@@ -4,7 +4,7 @@
 
 **طرفية أصلية للرسوميات مبنية على Phantom، بلوحات PTY تعيش داخل عملية التطبيق.**
 
-<img src="assets/negative-mark.svg" alt="Negative" width="64" height="64">
+<img src="assets/mark.svg" alt="Sifr" width="64" height="64">
 
 [English](README.md) | **العربية**
 
