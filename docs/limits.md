@@ -43,7 +43,7 @@ Not supported:
 - DEC special graphics. The character set designation is consumed and ignored, so line-drawing sequences that depend on it appear as literal ASCII letters.
 - Mouse reporting. Modes 1000, 1002, 1003 and 1006 are parsed and ignored, so a child never receives pointer events.
 - OSC 8 hyperlinks, OSC 52 clipboard access and terminal shell-integration marks.
-- Inline images: sixel, iTerm2 images and the kitty graphics protocol are not parsed.
+- Inline images: sixel, iTerm2 images and the kitty graphics protocol are not parsed, and DCS payloads can be printed as text.
 - Cursor shape requests (DECSCUSR), focus reporting and application keypad modes beyond consuming the sequence.
 - A bell. BEL is ignored.
 - Window title updates. OSC titles are parsed into a buffer that the Janus UI does not read; the Wayland title stays `janus`.
