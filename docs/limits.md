@@ -1,5 +1,7 @@
 # Limits
 
+**English** | [العربية](ar/limits.md)
+
 Janus is deliberately narrow. This document lists what it supports, what it leaves out, and the behaviour a user should expect at the edges.
 
 ## Platform support

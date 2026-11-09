@@ -95,6 +95,9 @@ src/util.zig      $SHELL lookup and RSS reading
 tests/            application lifecycle and input fidelity suites
 ```
 
+The Arabic editions of the architecture, verification and limits pages are
+under [docs/ar/](docs/ar/architecture.md).
+
 ## Keyboard
 
 Esc belongs to the terminal, not to Janus. A plain Esc is written to the focused child's PTY as `0x1b`, or as `CSI 27u` when the child enabled the kitty keyboard protocol. Janus actions use modifier-gated chords:
