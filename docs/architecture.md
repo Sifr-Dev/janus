@@ -1,5 +1,7 @@
 # Architecture
 
+**English** | [العربية](ar/architecture.md)
+
 Janus is a terminal application, not a terminal server. It owns the window, the pane list and the key semantics, while Phantom supplies the platform layer and the terminal primitives. This document describes how those pieces fit and where the process boundaries are.
 
 ## Process model

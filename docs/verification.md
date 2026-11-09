@@ -1,5 +1,7 @@
 # Verification
 
+**English** | [العربية](ar/verification.md)
+
 This document records what the automated suite covers, the evidence collected from a real build, and the areas where there is no automated coverage.
 
 ## Environment
