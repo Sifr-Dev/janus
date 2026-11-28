@@ -1,10 +1,16 @@
 {
-  "name": "janus",
-  "description": "GPU-native terminal with panes, tabs and themes",
+  "name": "Janus",
+  "displayName": "Janus",
+  "description": "GPU-native terminal with in-process PTY panes, tabs and themes",
+  "summary": "Native terminal built on the Phantom framework; panes live in-process with a real PTY, VT parser and grid per pane.",
   "stack": [
     "zig"
   ],
   "status": "active",
   "primary_language": "Zig",
-  "cipher_version": "pinned via -Dcipher-root"
+  "cipher_version": "pinned via -Dcipher-root",
+  "framework": "Phantom",
+  "framework_repository": "https://github.com/Sifr-Dev/Phantom",
+  "license": "MIT",
+  "test_count": 19
 }
