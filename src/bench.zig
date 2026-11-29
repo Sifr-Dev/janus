@@ -2,7 +2,7 @@
 const std = @import("std");
 const app_mod = @import("app.zig");
 const util = @import("util.zig");
-const pty_mod = @import("term").pty;
+const pty_mod = @import("phantom-term").pty;
 
 pub const App = app_mod.App;
 
