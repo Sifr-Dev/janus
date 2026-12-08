@@ -8,7 +8,7 @@
             // Phantom 0.3.0-rc.2, the immutable release archive. Pinning the
             // archive (not a branch) plus Zig's package hash makes the fetched
             // framework byte-identical to the published artifact:
-            //   archive SHA-256 91a8820ad1538ee63eb3d4951896de4ce82586dd69a6ca66777b14e0d4e03684
+            //   archive SHA-256 21be7d576207d0e5c6c5939d28a880423588bd862ce70c28545a734acba2d561
             .url = "https://github.com/Sifr-Dev/Phantom/releases/download/v0.3.0-rc.2/phantom-0.3.0-rc.2.tar.gz",
             .hash = "phantom-0.3.0-rc.2-MNCQvOmVFABVrRk5Rjw5ZFdWkHvMFWRoclPjgQHBKD1w",
         },
