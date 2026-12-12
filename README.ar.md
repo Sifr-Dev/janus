@@ -29,16 +29,16 @@ Janus موجّه لمستخدمي Linux وWayland الذين يريدون طرف
 
 Phantom هو الإطار: عميل بروتوكول Wayland، وإدارة النافذة والسطح، وجهاز Vulkan وسلسلة التبديل، وأطلس المحارف والنصوص، وأدوات الواجهة الفورية، وبدائيات PTY وVT والشبكة. أما Janus فهو التطبيق: قائمة اللوحات، والتركيز، وشريط التبويبات، واختيار السمة، وسياسة التحديد والحافظة، ودلالات المفاتيح، وصدفة البدء.
 
-Phantom حزمة Zig مثبَّتة في `build.zig.zon`. ليست نسخة شقيقة ولا مكتبة مشتركة ولا خدمة وقت تشغيل. يجلب Zig أرشيف الإصدار ويُدمج الوحدات في الملف التنفيذي. لا شيء يثبّت Phantom، أو يربط مكتبة Phantom، أو يشغّل خدمة Phantom، أو يقرأ شجرة ملفات Phantom وقت التشغيل. تفرض خطوة البناء `standalone` هذا الشرط الأخير.
+Phantom حزمة Zig مثبَّتة في `build.zig.zon`. ليست نسخة شقيقة ولا مكتبة مشتركة ولا خدمة وقت تشغيل. يجلب Zig الالتزام المثبّت ويُدمج الوحدات في الملف التنفيذي. لا شيء يثبّت Phantom، أو يربط مكتبة Phantom، أو يشغّل خدمة Phantom، أو يقرأ شجرة ملفات Phantom وقت التشغيل. تفرض خطوة البناء `standalone` هذا الشرط الأخير.
 
 ```zig
 .phantom = .{
-    .url = "https://github.com/Sifr-Dev/Phantom/releases/download/v0.3.0-rc.2/phantom-0.3.0-rc.2.tar.gz",
-    .hash = "phantom-0.3.0-rc.2-MNCQvOmVFABVrRk5Rjw5ZFdWkHvMFWRoclPjgQHBKD1w",
+    .url = "git+https://github.com/Sifr-Dev/Phantom#fd7672129121282048e94b57f3bca7c38bc37163",
+    .hash = "phantom-0.3.0-rc.2-MNCQvOmVFAB2kBlFt5M16EiLmKf39A-_41dN922H7JoP",
 },
 ```
 
-الأرشيف غير قابل للتغيير ومثبَّت بالبصمة، لذلك يستهلك البناء بايتات الإطار التي نُشرت، لا ما كان فرع يحتويه في يوم من الأيام.
+يحدّد الالتزام شجرة المصدر ويتحقق Zig من بصمة الحزمة قبل البناء.
 
 ```zig
 const phantom = b.dependency("phantom", .{ .target = target, .optimize = optimize });

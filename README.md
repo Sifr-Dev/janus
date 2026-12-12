@@ -27,16 +27,16 @@ Janus is not the right tool for session persistence, remote detach, split layout
 
 Phantom is the framework: a Wayland protocol client, window and surface handling, a Vulkan device and swapchain, shader and text atlas, immediate-mode widgets, and the PTY, VT and grid primitives. Janus is the application: the pane list, focus, tab bar, theme choice, selection and clipboard policy, key semantics and startup shell.
 
-Phantom is a Zig package pinned in `build.zig.zon`. It is not a sibling checkout, a shared library or a runtime service. Zig fetches the release archive and compiles the modules into the binary. Nothing installs Phantom, links a Phantom library, starts a Phantom daemon or reads a Phantom filesystem tree at runtime. The `standalone` build step enforces that last property.
+Phantom is a Zig package pinned in `build.zig.zon`. It is not a sibling checkout, a shared library or a runtime service. Zig fetches the pinned Git commit and compiles the modules into the binary. Nothing installs Phantom, links a Phantom library, starts a Phantom daemon or reads a Phantom filesystem tree at runtime. The `standalone` build step enforces that last property.
 
 ```zig
 .phantom = .{
-    .url = "https://github.com/Sifr-Dev/Phantom/releases/download/v0.3.0-rc.2/phantom-0.3.0-rc.2.tar.gz",
-    .hash = "phantom-0.3.0-rc.2-MNCQvOmVFABVrRk5Rjw5ZFdWkHvMFWRoclPjgQHBKD1w",
+    .url = "git+https://github.com/Sifr-Dev/Phantom#fd7672129121282048e94b57f3bca7c38bc37163",
+    .hash = "phantom-0.3.0-rc.2-MNCQvOmVFAB2kBlFt5M16EiLmKf39A-_41dN922H7JoP",
 },
 ```
 
-The archive is immutable and hash-pinned, so a build consumes the framework bytes that were published, not whatever a branch contained that day.
+The commit selects the source tree. Zig verifies the package hash before building.
 
 ```zig
 const phantom = b.dependency("phantom", .{ .target = target, .optimize = optimize });
