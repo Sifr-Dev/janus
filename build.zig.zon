@@ -5,12 +5,9 @@
     .minimum_zig_version = "0.17.1",
     .dependencies = .{
         .phantom = .{
-            // Phantom 0.3.0-rc.2, the immutable release archive. Pinning the
-            // archive (not a branch) plus Zig's package hash makes the fetched
-            // framework byte-identical to the published artifact:
-            //   archive SHA-256 52edf657b6d71984b15aebb6ccd60e66f1b5d77b31767395145ee25d3af2bd83
-            .url = "https://github.com/Sifr-Dev/Phantom/releases/download/v0.3.0-rc.2/phantom-0.3.0-rc.2.tar.gz",
-            .hash = "phantom-0.3.0-rc.2-MNCQvOmVFABVrRk5Rjw5ZFdWkHvMFWRoclPjgQHBKD1w",
+            // Phantom v0.3.0-rc.2, pinned by commit and Zig package hash.
+            .url = "git+https://github.com/Sifr-Dev/Phantom#fd7672129121282048e94b57f3bca7c38bc37163",
+            .hash = "phantom-0.3.0-rc.2-MNCQvOmVFAB2kBlFt5M16EiLmKf39A-_41dN922H7JoP",
         },
     },
     .paths = .{
