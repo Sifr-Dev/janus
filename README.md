@@ -21,7 +21,7 @@ The code calls them panes; the tab bar treats them as tabs. One grid is visible 
 
 Janus is for Linux and Wayland users who want a small terminal whose runtime footprint is the binary, libc, the compositor and an optional Vulkan driver. It is also a readable reference application for Phantom. It suits people who need Vim, less and readline to receive exactly the bytes they expect from the keyboard.
 
-Janus is not the right tool for session persistence, remote detach, split layouts, inline images, mouse-aware terminal programs, X11, macOS or Windows. [docs/limits.md](docs/limits.md) states the boundary in full.
+Janus is not the right tool for session persistence, remote detach, split layouts, inline images, mouse-aware terminal programs, X11, macOS or Windows.  states the boundary in full.
 
 ## Janus and Phantom
 
@@ -112,20 +112,6 @@ Esc belongs to the terminal, not to Janus. A plain Esc is written to the focused
 | `Ctrl+Shift+End` | Jump to live output |
 | wheel | Scrollback |
 | drag-select | Copy selection on release |
-
-## What it does not do
-
-- Janus runs only on Linux with Wayland. There is no X11 backend and no macOS or Windows support.
-- Panes are tabs. There are no split panes, tiled layouts or floating windows.
-- There is no detach, session restore, remote control or multiplexer server.
-- There is no configuration file, key rebinding or font selection. `--shell` accepts a program path but not arguments.
-- Child programs do not receive mouse reports. The wheel always scrolls Janus history, and clicks are used for selection and menu actions.
-- Rendering, resizing, selection, clipboard transfer, paste and the GUI workflow are outside the automated test suite.
-- Janus is not packaged or released. Build it from source.
-
-[docs/limits.md](docs/limits.md) covers platform support, terminal compatibility and the remaining boundaries.
-
-<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/janus/">Janus</a> · part of <a href="https://sifr.is-a.dev">Sifr</a> · <a href="assets/brand/README.md">Brand assets</a></sub></p>
 
 ## License
 
