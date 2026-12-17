@@ -115,4 +115,4 @@ Esc belongs to the terminal, not to Janus. A plain Esc is written to the focused
 
 ## License
 
-MIT. Copyright (c) 2026 Mohamed Salahy. See [LICENSE](LICENSE).
+MIT. Copyright (c) 2026 Mohamed Salahi. See [LICENSE](LICENSE).
