@@ -21,7 +21,7 @@ The code calls them panes; the tab bar treats them as tabs. One grid is visible 
 
 Janus is for Linux and Wayland users who want a small terminal whose runtime footprint is the binary, libc, the compositor and an optional Vulkan driver. It is also a readable reference application for Phantom. It suits people who need Vim, less and readline to receive exactly the bytes they expect from the keyboard.
 
-Janus is not the right tool for session persistence, remote detach, split layouts, inline images, mouse-aware terminal programs, X11, macOS or Windows.  states the boundary in full.
+Janus is not the right tool for session persistence, remote detach, split layouts, inline images, mouse-aware terminal programs, X11, macOS or Windows.
 
 ## Janus and Phantom
 
